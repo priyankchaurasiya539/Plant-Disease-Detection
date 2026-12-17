@@ -276,6 +276,11 @@ with st.sidebar:
     st.divider()
     st.header("Botanical API Status")
     api_key = os.environ.get("GEMINI_API_KEY", "")
+    if not api_key:
+        try:
+            api_key = st.secrets.get("GEMINI_API_KEY", "")
+        except Exception:
+            api_key = ""
     if api_key.strip():
         st.success("Botanical API connected (server secret)")
     else:
